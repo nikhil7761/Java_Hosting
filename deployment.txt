@@ -1,0 +1,25 @@
+.\mvnw clean package
+
+.\mvnw clean package -DskipTests
+
+scp -i restaurant1.pem restaurant\target\owner-dashboard-1.0.0.jar ubuntu@3.111.198.213:/home/ubuntu/
+
+java -jar owner-dashboard-1.0.0.jar
+
+nohup java -jar owner-dashboard-1.0.0.jar > app.log 2>&1 &
+
+
+cat app.log
+
+
+
+tail -f app.log
+
+sudo lsof -i :8080
+
+
+pgrep -f owner-dashboard-1.0.0.jar
+
+
+tail -n 50 app.log
+tail -n 100 app.log
